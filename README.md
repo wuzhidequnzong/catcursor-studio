@@ -1,21 +1,19 @@
-# Cat Cursor v2
+# Cat Cursor. / TryCatCursor v2
 
-A free interactive pet playground and unpacked Chrome Manifest V3 extension. No build step or server-side dependencies.
+A zero-dependency static playground with nine original Canvas sticker pets, a real PNG-backed Windows CUR generator, a standalone website widget, and a Manifest V3 Chrome extension. No accounts, uploads or server-side dependencies.
 
-## Run the playground
+## Run
 
-Serve this directory over HTTP (for example, `python3 -m http.server 8000`), then open `http://localhost:8000`. Browsers require HTTP for ES module imports; opening `index.html` with `file://` will not load the playground scripts.
+Serve this directory over HTTP, for example `python3 -m http.server 8000`, and visit the root URL. No build step is required. Run `node test_catcursor_v2.mjs` for unit/integration checks. Run `node browser_test.mjs` after `npm install --no-save playwright` for Chromium verification (a running HTTP server on port 8000 is expected).
 
-## Install the extension
+## Embed
 
-Download `extension/cat-cursor-extension.zip` from the playground and unzip it, or use the included `extension/` directory directly. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select the folder containing `manifest.json`. Use the popup to change the pet, count, size, or active status. Chrome does not allow content scripts on its own internal pages, including `chrome://extensions`.
+`<script async src="https://wuzhidequnzong.github.io/catcursor-studio/widget.js" data-pet="tabby" data-toy="pointer" data-size="md"></script>`
 
-## Verify
+Accepted pets: tabby, midnight, tuxedo, calico, siamese, corgi, capybara, pixel, paw. Toys: pointer, laser, yarn. Sizes: sm, md, lg. `data-sound="on"` opts into sound (default: muted). The illustration and interactive engine are embedded directly in `widget.js`.
 
-Run `node test_catcursor.mjs` from this directory. The tests use Node's built-in modules plus the system `unzip` command; there are no npm dependencies.
+## Deploy
 
-Pet photo previews are client-side only and not persisted. The $4.99 Pro purchase is a preview, not a live Stripe checkout.
+Upload root files unchanged to GitHub Pages; ensure `widget.js` and `extension/cat-cursor-extension.zip` are at the documented URLs. For GeFeiSites, paste `gefeisites/tool.html` into `site_tool_put`, include `gefeisites/tool.css` and `gefeisites/tool.js` on the page. Change the ancestor `data-default-pet` and `data-default-panel` for SEO pages. The snippet includes these CSS/JS files via relative paths; replace paths with your hosted asset paths as needed. Do not include `index.html` wrapper.
 
-## Browser smoke check (optional)
-
-Serve this directory on port 8001, install Playwright separately (`npm install --no-save playwright`), then run `node test_browser.mjs`. It checks 1440×900 and 375×844 layouts, laser runtime stability, pet controls, custom photo upload, and extension download. Override `CATCURSOR_URL` or `CHROME_PATH` if needed.
+Windows cursor installation: Settings → Bluetooth & devices → Mouse → Additional mouse settings → Pointers → Browse. To install the Chrome extension, unzip `extension/cat-cursor-extension.zip`, enable Developer mode in `chrome://extensions`, then Load unpacked and select the extracted folder. Chrome does not allow content scripts on internal browser pages.
